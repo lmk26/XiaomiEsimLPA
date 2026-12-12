@@ -2,9 +2,9 @@ name: Build
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "device-k40" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "device-k40" ]
   workflow_dispatch:
 
 jobs:

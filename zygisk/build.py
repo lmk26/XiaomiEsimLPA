@@ -12,6 +12,7 @@ module = root / 'module'
 build = src / 'build'
 build.mkdir(exist_ok=True)
 parser = argparse.ArgumentParser()
+parser.add_argument('--library-only', action='store_true')
 parser.add_argument('--sdk', default=os.getenv('ANDROID_HOME'), type=Path)
 parser.add_argument('--ndk', default=os.getenv('ANDROID_NDK_HOME'), type=Path)
 args = parser.parse_args()
@@ -30,7 +31,7 @@ classes.mkdir(exist_ok=True)
 for file in classes.rglob('*.class'):
     file.unlink()
 run('javac', '-encoding', 'UTF-8', '--release', '8', '-cp', android, '-d', classes,
-    src / 'Compat.java', src / 'Titles.java', src / 'SlotTwo.java')
+    src / 'Compat.java', *sorted((src / 'shared/local/esim').glob('*.java')))
 run('jar', 'cf', 'compat.jar', '-C', classes, '.')
 run(d8, '--release', '--min-api', '33', '--lib', android, '--output', build, 'compat.jar')
 dex = (build / 'classes.dex').read_bytes()
@@ -43,6 +44,8 @@ run(tools / ('clang++.exe' if host == 'windows' else 'clang++'),
     '-fvisibility=hidden', '-fvisibility-inlines-hidden', '-fno-rtti', '-fno-exceptions',
     '-nostdlib++', '-fno-threadsafe-statics', '-Wall', '-Wextra', '-Werror', '-Wl,-z,defs,-z,max-page-size=16384',
     '-s', '-I.', src / 'module.cpp', '-llog', '-o', lib)
+if args.library_only:
+    sys.exit(0)
 version = next(line.split('=')[1] for line in (module / 'module.prop').read_text().splitlines()
                if line.startswith('version='))
 package = root / ('XiaomiEsimLPA-' + version + '.zip')

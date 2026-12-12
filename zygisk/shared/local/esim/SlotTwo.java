@@ -13,8 +13,8 @@ import java.util.List;
 
 final class SlotTwo {
     private static final int SLOT = 1;
-    private final int cardId;
-    private final int subId;
+    final int cardId;
+    final int subId;
     final boolean enabled;
     final boolean active;
 
