@@ -1,6 +1,6 @@
 id=XiaomiEsimLPA
 name=Xiaomi eSIM LPA
 author=tehcneko
-version=v4
-versionCode=4
+version=v5
+versionCode=5
 description=Native eSIM management support for Xiaomi devices with MIUI and Xiaomi HyperOS.
