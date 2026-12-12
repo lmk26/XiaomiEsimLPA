@@ -21,7 +21,7 @@ jobs:
 
       - name: Build Zygisk library and flashable module
         run: |
-          sdkmanager "platforms;android-34" "build-tools;35.0.0" "ndk;27.2.12479018"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;35.0.0" "ndk;27.2.12479018"
           python3 zygisk/build.py --sdk "$ANDROID_HOME" --ndk "$ANDROID_HOME/ndk/27.2.12479018"
 
       - name: Upload module
